@@ -1,0 +1,51 @@
+{
+  "timestamp": "2026-12-19T05:05:50.391006+03:00",
+  "os": "Windows-10-10.0.19045-SP0",
+  "cpu": "AMD Ryzen 5 3600 6-Core Processor",
+  "logical_processors": 12,
+  "ram_gib": 15.94,
+  "postgres": "PostgreSQL 19.0 on x86_64-windows, compiled by msvc-19.44.35230, 64-bit",
+  "server_address": "::1/128",
+  "client_address": "::1/128",
+  "python": "3.13.9",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "psycopg": "3.3.10",
+  "postgres_settings": [
+    [
+      "jit",
+      "off",
+      null
+    ],
+    [
+      "max_parallel_workers_per_gather",
+      "2",
+      null
+    ],
+    [
+      "shared_buffers",
+      "16384",
+      "8kB"
+    ],
+    [
+      "work_mem",
+      "4096",
+      "kB"
+    ]
+  ],
+  "repeats": 10,
+  "warmup_runs": 1,
+  "calibration_seed": 3501,
+  "benchmark_seed": 3502,
+  "tolerance": 1e-08,
+  "payload_format": "PostgreSQL COPY CSV UTF-8, HEADER, NULL \\N",
+  "scenario": {
+    "amount_factor": 1.05,
+    "channel_probabilities": [
+      0.5,
+      0.4,
+      0.1
+    ],
+    "missing_rate": 0.02
+  }
+}

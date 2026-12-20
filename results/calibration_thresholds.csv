@@ -1,0 +1,3 @@
+﻿baseline_id,feature_name,window_n,alpha,psi_limit,jsd_limit,calibration_id
+1,amount,10000,0.5,0.003255201961166642,0.0004072416680783654,calibration_10000_v1
+2,channel,10000,0.5,0.0018542954568454611,0.00023182805608059265,calibration_10000_v1

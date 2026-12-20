@@ -1,0 +1,23 @@
+# Тёмная тема Streamlit, параметры сервера и браузера.
+[theme]
+base = "dark"
+
+primaryColor = "#38BDF8"
+
+backgroundColor = "#0B1120"
+
+secondaryBackgroundColor = "#151F32"
+
+textColor = "#E2E8F0"
+
+font = "sans serif"
+
+
+# Запускаем сервер без автоматического открытия браузера.
+[server]
+headless = true
+
+
+# Отключаем отправку статистики использования.
+[browser]
+gatherUsageStats = false
