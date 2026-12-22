@@ -10,18 +10,14 @@ CREATE OR REPLACE FUNCTION run_drift_check(
     p_end_at TIMESTAMPTZ
 )
 RETURNS BIGINT
+
 LANGUAGE plpgsql
 AS $$
 DECLARE
-
     v_profile RECORD;
-
     v_run_id BIGINT;
-
     v_actual_n BIGINT;
-
     v_saved_count BIGINT;
-
     v_details_count BIGINT;
 
 BEGIN
@@ -31,7 +27,6 @@ BEGIN
 
         RAISE EXCEPTION
             'Некорректный период проверки';
-
     END IF;
 
     SELECT
@@ -45,19 +40,14 @@ BEGIN
     INTO v_profile
 
     FROM public.profile p
-
     WHERE p.profile_id = p_profile_id;
-
     IF NOT FOUND THEN
-
         RAISE EXCEPTION
             'Профиль с ID % не найден',
             p_profile_id;
-
     END IF;
 
     WITH details AS MATERIALIZED (
-
         SELECT
             d.bin_key,
             d.ref_count,
@@ -77,7 +67,6 @@ BEGIN
     metrics AS (
 
         SELECT
-
             COALESCE(
                 SUM(d.current_count),
                 0
@@ -86,7 +75,6 @@ BEGIN
                 AS psi,
             SUM(d.jsd_part)::DOUBLE PRECISION
                 AS jsd
-
         FROM details d
     ),
 
@@ -115,10 +103,8 @@ BEGIN
 
                 WHEN m.actual_n = 0 THEN
                     'insufficient_data'
-
                 WHEN m.actual_n <> v_profile.window_n THEN
                     'size_mismatch'
-
                 ELSE
                     'completed'
             END,
@@ -165,14 +151,12 @@ BEGIN
 
 
     SELECT
-
         r.run_id,
         r.actual_n,
         COALESCE(
             SUM(id.current_count),
             0
         )::BIGINT,
-
         COUNT(id.current_count)
 
     INTO
@@ -185,7 +169,6 @@ BEGIN
 
     LEFT JOIN inserted_details id
         ON TRUE
-
     GROUP BY
         r.run_id,
         r.actual_n;

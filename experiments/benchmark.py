@@ -1,6 +1,4 @@
 # Сравнение скорости и точности расчётов в PostgreSQL и Python.
-"""Сравнение расчёта дрейфа в PostgreSQL и Python (раздел 3.5)."""
-
 import csv
 import ctypes
 import io

@@ -12,41 +12,32 @@ COMMIT;
 SELECT
 
     cr.run_id,
-
     f.value_column AS feature_name,
-
     cr.start_at::DATE AS check_date,
-
     cr.actual_n,
 
     ROUND(
         cr.psi::NUMERIC,
         8
     ) AS psi,
-
     ROUND(
         cr.jsd::NUMERIC,
         8
     ) AS jsd,
 
     CASE cr.status
-
         WHEN 'completed'
             THEN 'Выполнено'
-
         WHEN 'insufficient_data'
             THEN 'Нет данных'
-
         WHEN 'size_mismatch'
             THEN 'Другой размер выборки'
 
     END AS check_status,
 
     CASE
-
         WHEN cr.psi_flag IS TRUE
             THEN 'ДРЕЙФ'
-
         WHEN cr.psi_flag IS FALSE
             THEN 'НОРМА'
 
@@ -58,7 +49,6 @@ SELECT
 
         WHEN cr.jsd_flag IS TRUE
             THEN 'ДРЕЙФ'
-
         WHEN cr.jsd_flag IS FALSE
             THEN 'НОРМА'
 
@@ -70,11 +60,9 @@ FROM check_run cr
 
 JOIN profile p
     ON cr.profile_id = p.profile_id
-
 JOIN baseline b
     ON p.baseline_id = b.baseline_id
-
 JOIN feature f
     ON b.feature_id = f.feature_id
-
+    
 ORDER BY cr.run_id;

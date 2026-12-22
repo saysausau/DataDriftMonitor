@@ -8,7 +8,6 @@ SELECT
     groups_count,
 
     ROUND(psi::NUMERIC, 8) AS psi,
-
     ROUND(jsd::NUMERIC, 8) AS jsd
 
 FROM calculate_drift_metrics(
@@ -26,7 +25,6 @@ SELECT
     groups_count,
 
     ROUND(psi::NUMERIC, 8) AS psi,
-
     ROUND(jsd::NUMERIC, 8) AS jsd
 
 FROM calculate_drift_metrics(
@@ -44,7 +42,6 @@ SELECT
     groups_count,
 
     ROUND(psi::NUMERIC, 8) AS psi,
-
     ROUND(jsd::NUMERIC, 8) AS jsd
 
 FROM calculate_drift_metrics(
@@ -62,7 +59,6 @@ SELECT
     groups_count,
 
     ROUND(psi::NUMERIC, 8) AS psi,
-
     ROUND(jsd::NUMERIC, 8) AS jsd
 
 FROM calculate_drift_metrics(
@@ -83,32 +79,26 @@ SELECT
         ref_share::NUMERIC,
         6
     ) AS ref_share,
-
     ROUND(
         current_share::NUMERIC,
         6
     ) AS current_share,
-
     ROUND(
         ref_smoothed::NUMERIC,
         8
     ) AS ref_smoothed,
-
     ROUND(
         current_smoothed::NUMERIC,
         8
     ) AS current_smoothed,
-
     ROUND(
         psi_part::NUMERIC,
         8
     ) AS psi_part,
-
     ROUND(
         jsd_part::NUMERIC,
         8
     ) AS jsd_part
-
 FROM calculate_drift_details(
     2,
     '2026-01-08 00:00:00+03',
@@ -129,50 +119,37 @@ FROM calculate_drift_metrics(
 SELECT
 
     d.check_date,
-
     CASE d.check_date
-
         WHEN DATE '2026-01-02'
             THEN 'Без дрейфа'
-
         WHEN DATE '2026-01-03'
             THEN 'Числовой дрейф 5%'
-
         WHEN DATE '2026-01-04'
             THEN 'Числовой дрейф 15%'
-
         WHEN DATE '2026-01-05'
             THEN 'Числовой дрейф 30%'
-
         WHEN DATE '2026-01-06'
             THEN 'Категориальный дрейф'
-
         WHEN DATE '2026-01-07'
             THEN 'Дрейф пропусков'
-
         WHEN DATE '2026-01-08'
             THEN 'Новая категория'
 
     END AS scenario,
 
     m.feature_name,
-
     m.reference_size,
-
     m.current_size,
-
     m.groups_count,
 
     ROUND(
         m.psi::NUMERIC,
         8
     ) AS psi,
-
     ROUND(
         m.jsd::NUMERIC,
         8
     ) AS jsd
-
 FROM baseline b
 
 -- Формируем даты семи тестовых сценариев.
@@ -186,13 +163,10 @@ CROSS JOIN (
 CROSS JOIN LATERAL calculate_drift_metrics(
 
     b.baseline_id,
-
     d.check_date::TIMESTAMP
         AT TIME ZONE 'Europe/Moscow',
-
     (d.check_date + 1)::TIMESTAMP
         AT TIME ZONE 'Europe/Moscow',
-
     0.5
 
 ) m

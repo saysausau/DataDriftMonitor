@@ -11,26 +11,23 @@ CREATE OR REPLACE FUNCTION get_numeric_bin(
 RETURNS TEXT
 LANGUAGE plpgsql
 IMMUTABLE
+
 AS $$
 BEGIN
-
     IF p_value IS NULL THEN
         RETURN 'M';
     END IF;
 
     IF p_is_constant THEN
-
         IF p_value < p_cut_points[1] THEN
             RETURN 'LT';
-
         ELSIF p_value = p_cut_points[1] THEN
             RETURN 'EQ';
-
         ELSE
             RETURN 'GT';
         END IF;
-
     END IF;
+
     RETURN 'I:' || (
         width_bucket(
             p_value,
@@ -123,6 +120,7 @@ BEGIN
 
     SELECT COUNT(*)
     INTO v_ref_n
+
     FROM public.orders
     WHERE created_at >= p_start_at
       AND created_at < p_end_at;
@@ -164,9 +162,7 @@ BEGIN
         END IF;
 
         IF v_min = v_max THEN
-
             v_is_constant := TRUE;
-
             v_cut_points := ARRAY[v_min];
 
         ELSE
@@ -196,13 +192,9 @@ BEGIN
                 WHERE x > v_min
                 ORDER BY x
             );
-
             IF cardinality(v_cut_points) = 0 THEN
-
                 v_cut_points := ARRAY[v_max];
-
             END IF;
-
         END IF;
 
     ELSE
@@ -221,7 +213,6 @@ BEGIN
         END IF;
 
         v_cut_points := NULL;
-
     END IF;
 
     INSERT INTO public.baseline (
@@ -244,7 +235,6 @@ BEGIN
     INTO v_baseline_id;
 
     IF v_feature.data_kind = 'numeric' THEN
-
         INSERT INTO public.baseline_bin (
             baseline_id,
             bin_key,
@@ -263,14 +253,12 @@ BEGIN
             COUNT(*)
 
         FROM public.orders
-
         WHERE created_at >= p_start_at
           AND created_at < p_end_at
 
         GROUP BY group_key;
 
         IF v_is_constant THEN
-
             INSERT INTO public.baseline_bin (
                 baseline_id,
                 bin_key,
@@ -279,9 +267,7 @@ BEGIN
             VALUES
                 (v_baseline_id, 'LT', 0),
                 (v_baseline_id, 'GT', 0)
-
             ON CONFLICT DO NOTHING;
-
         END IF;
 
     ELSE
@@ -303,7 +289,6 @@ BEGIN
             COUNT(*)
 
         FROM public.orders
-
         WHERE created_at >= p_start_at
           AND created_at < p_end_at
 
@@ -315,13 +300,11 @@ BEGIN
     FROM public.baseline_bin
     WHERE baseline_id = v_baseline_id;
 
-
     IF v_total_count <> v_ref_n THEN
-
         RAISE EXCEPTION
             'Ошибка формирования распределения';
-
     END IF;
+
     RETURN v_baseline_id;
 END;
 $$;

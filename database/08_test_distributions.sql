@@ -4,22 +4,18 @@ SELECT
     bin_key,
     ref_count,
     current_count,
-
     ROUND(
         (ref_share * 100)::NUMERIC,
         2
     ) AS ref_percent,
-
     ROUND(
         (current_share * 100)::NUMERIC,
         2
     ) AS current_percent,
-
     ROUND(
         (difference * 100)::NUMERIC,
         2
     ) AS difference_pp
-
 FROM compare_distributions(
     1,
     '2026-01-02 00:00:00+03',
@@ -43,12 +39,10 @@ SELECT
         (ref_share * 100)::NUMERIC,
         2
     ) AS ref_percent,
-
     ROUND(
         (current_share * 100)::NUMERIC,
         2
     ) AS current_percent,
-
     ROUND(
         (difference * 100)::NUMERIC,
         2
@@ -77,12 +71,10 @@ SELECT
         (ref_share * 100)::NUMERIC,
         2
     ) AS ref_percent,
-
     ROUND(
         (current_share * 100)::NUMERIC,
         2
     ) AS current_percent,
-
     ROUND(
         (difference * 100)::NUMERIC,
         2
@@ -106,12 +98,10 @@ SELECT
         (ref_share * 100)::NUMERIC,
         2
     ) AS ref_percent,
-
     ROUND(
         (current_share * 100)::NUMERIC,
         2
     ) AS current_percent,
-
     ROUND(
         (difference * 100)::NUMERIC,
         2
@@ -135,12 +125,10 @@ SELECT
         (ref_share * 100)::NUMERIC,
         2
     ) AS ref_percent,
-
     ROUND(
         (current_share * 100)::NUMERIC,
         2
     ) AS current_percent,
-
     ROUND(
         (difference * 100)::NUMERIC,
         2
@@ -157,30 +145,24 @@ ORDER BY bin_key;
 -- Сверяем итоговые частоты и доли по каждому дню и эталону.
 SELECT
     b.baseline_id,
-
     f.value_column,
-
     d.check_date,
 
     SUM(c.ref_count) AS reference_size,
-
     SUM(c.current_count) AS current_size,
 
     ROUND(
         SUM(c.ref_share)::NUMERIC,
         6
     ) AS reference_sum,
-
     ROUND(
         SUM(c.current_share)::NUMERIC,
         6
     ) AS current_sum,
-
     ROUND(
         SUM(c.difference)::NUMERIC,
         6
     ) AS difference_sum
-
 FROM baseline b
 
 JOIN feature f
@@ -196,10 +178,8 @@ CROSS JOIN (
 -- Сравниваем суточное окно с выбранным эталоном.
 CROSS JOIN LATERAL compare_distributions(
     b.baseline_id,
-
     d.check_date::TIMESTAMP
         AT TIME ZONE 'Europe/Moscow',
-
     (d.check_date + 1)::TIMESTAMP
         AT TIME ZONE 'Europe/Moscow'
 ) c
